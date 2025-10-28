@@ -1,6 +1,7 @@
 from pico2d import load_image, get_time
 from sdl2 import SDL_KEYDOWN, SDLK_SPACE, SDLK_RIGHT, SDL_KEYUP, SDLK_LEFT
 
+import game_world
 from state_machine import StateMachine
 
 
@@ -145,3 +146,6 @@ class Boy:
 
     def fire_ball(self):
         print('FIRE BALL')
+#실제로 파이어볼을 생성 해준다
+        ball = Ball(self.x, self.y, self.face_dir * 10)
+        game_world.add_object(ball)
