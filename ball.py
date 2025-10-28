@@ -1,5 +1,8 @@
 from pico2d import load_image
 
+import game_world
+
+
 class Ball:
     image = None
 
@@ -15,3 +18,6 @@ class Ball:
 
     def update(self):
         self.x += self.velocity
+        #화면 밖으로 나가면 공을 제거한다.
+        if self.x < 0 or self.x >800:
+            game_world.remove_object(self)
