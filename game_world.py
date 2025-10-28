@@ -1,20 +1,23 @@
 #world[0] : 가장 낮은 layer
 #world[1] : 그 다음 layer
-world = [[], []]
+world = [[], [], []]
 
-def add_object(o):
-    world.append(o)
+def add_object(o, depth = 0):
+    world[depth].append(o)
 
 def update():
-    for o in world:
-        o.update()
+    for layer in world:
+        for o in layer:
+            o.update()
 
 def render():
-    for o in world:
-        o.draw()
+    for layer in world:
+        for o in layer:
+            o.draw()
 
 def remove_object(o):
-    if o in world:
-        world.remove(o)
-    else:
-        print('삭제하려는 오브젝트가 게임 월드에 없습니다.')
+    for layer in world:
+        if o in layer:
+            layer.remove(o)
+            return
+    print('삭제하려는 오브젝트가 게임 월드에 없습니다.')
