@@ -1,3 +1,5 @@
+#world[0] : 가장 낮은 layer
+#world[1] : 그 다음 layer
 world = []
 
 def add_object(o):
